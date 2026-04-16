@@ -1,0 +1,11 @@
+{
+  "blogs": [
+    {
+      "title": "Angular",
+      "author": "Ang",
+      "content": "jgtdjtgghujiko",
+      "id": "aEWiK7nnb3Y"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

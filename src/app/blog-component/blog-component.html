@@ -1,0 +1,27 @@
+<div class="container">
+  <h2>Blog Poster</h2>
+
+  <input [(ngModel)]="title" placeholder="Title">
+  <input [(ngModel)]="author" placeholder="Author">
+  <textarea [(ngModel)]="content" placeholder="Content"></textarea>
+
+  <button *ngIf="!editMode" (click)="addBlog()">Add</button>
+  <button *ngIf="editMode" (click)="update()">Update</button>
+
+  <hr>
+  <input [(ngModel)]="search" (input)="searchBlogs()" placeholder="Search">
+
+  <hr>
+
+@for(blog of blogs$ | async; track blog.id){
+
+  <div class="blog-card">
+    <h3>Title: {{blog.title}}</h3>
+    <p>Author: {{blog.author}}</p>
+    <p>Content: {{blog.content}}</p>
+
+    <button class="edit-btn" (click)="edit(blog)">Edit</button>
+    <button class="delete-btn" (click)="delete(blog.id)">Delete</button> 
+  </div>
+}
+</div>
